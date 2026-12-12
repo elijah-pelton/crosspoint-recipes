@@ -19,7 +19,8 @@
 #include "FirmwareFlasher.h"
 
 namespace {
-constexpr char latestReleaseUrl[] = "https://api.github.com/repos/crosspoint-reader/crosspoint-reader/releases/latest";
+// Recipe edition: update from the fork's releases so updates keep the recipe changes.
+constexpr char latestReleaseUrl[] = "https://api.github.com/repos/elijah-pelton/crosspoint-recipes/releases/latest";
 }  // namespace
 
 OtaUpdater::OtaUpdaterError OtaUpdater::checkForUpdate() {
