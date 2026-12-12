@@ -696,6 +696,16 @@ void setupDisplayAndFonts(bool seamless = false) {
   LOG_DBG("MAIN", "Fonts setup");
 }
 
+// Recipe edition: first boot (no opds.json yet) starts with the OpenSourceCooking
+// catalog. Deleting it later saves an empty list, so it is not re-added.
+static void addRecipeCatalogOnFirstBoot() {
+  if (Storage.exists(OpdsServerStore::getFilePath())) return;
+  OpdsServer server;
+  server.name = "OpenSourceCooking";
+  server.url = "https://opensourcecooking.com/opds";
+  if (!OPDS_STORE.addServer(server)) LOG_ERR("OPS", "Could not save the recipe catalog; retrying next boot");
+}
+
 void setup() {
   BoardConfig::holdPowerRails();
 
@@ -802,6 +812,7 @@ void setup() {
   I18N.setLanguage(static_cast<Language>(SETTINGS.language));
   KOREADER_STORE.loadFromFile();
   OPDS_STORE.loadFromFile();
+  addRecipeCatalogOnFirstBoot();
   OPDS_TOKENS.loadFromFile();
   LCP_PASSPHRASES.loadFromFile();
   UITheme::getInstance().reload();

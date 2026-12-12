@@ -122,7 +122,8 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   // Legacy 1.4-and-earlier files stored a 0..3 SMALL/MEDIUM/LARGE/EXTRA_LARGE
   // slot; fromJson() folds that range up (see LEGACY_FONT_SIZE_MAX).
   static constexpr uint8_t LEGACY_FONT_SIZE_MAX = 3;
-  static constexpr uint8_t DEFAULT_FONT_POINT_SIZE = 14;
+  // Recipe edition: 16 pt reads from arm's length at the counter (upstream: 14).
+  static constexpr uint8_t DEFAULT_FONT_POINT_SIZE = 16;
   // Line height as a percent of font size.
   enum LINE_COMPRESSION {
     LINE_SPACING_100 = 0,
@@ -345,7 +346,8 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   // OPDS download destination folder ("" = SD root). Global; edited from the
   // OPDS server list. Persisted via a category-less SettingInfo::String in
   // SettingsList.h, so it stays out of the on-device Settings screen.
-  char opdsDownloadFolder[64] = "";
+  // Recipe edition: catalog downloads land in /Recipes (upstream: SD root).
+  char opdsDownloadFolder[64] = "/Recipes";
   // On-disk filename format for OPDS downloads (0=Author-Title default, 1=Title-Author,
   // 2=Title, 3=server file name). See OpdsFilenameFormat. Persisted via a category-less SettingInfo::Enum,
   // edited from the OPDS server list; hidden from the on-device Settings screen.

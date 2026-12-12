@@ -227,9 +227,9 @@ void OpdsSettingsActivity::buildScreen(UiScreen& screen) {
 }
 
 const char* OpdsSettingsActivity::headerTitle() const {
-  // Reuse STR_OPDS_BROWSER as the "edit existing server" title.
+  // Recipe edition: STR_OPDS_BROWSER reads "Recipes", so edit uses the list title.
   // New server creation uses STR_ADD_SERVER.
-  return isNewServer ? tr(STR_ADD_SERVER) : tr(STR_OPDS_BROWSER);
+  return isNewServer ? tr(STR_ADD_SERVER) : tr(STR_OPDS_SERVERS);
 }
 
 void OpdsSettingsActivity::drawFooter() {
